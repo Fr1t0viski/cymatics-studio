@@ -1,0 +1,9 @@
+{
+  "name": "cymatics-web",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Web interface for Chladni and cymatics pattern generation.",
+  "scripts": {
+    "dev": "node server.js"
+  }
+}

@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cymatics Studio</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <aside class="controls">
+        <div class="brand">
+          <span class="brand-mark"></span>
+          <div>
+            <h1>Cymatics Studio</h1>
+            <p><a href="docs.html">Documentacao</a></p>
+          </div>
+        </div>
+
+        <section class="panel">
+          <div class="section-title">Gerador</div>
+          <label>
+            Frequencia
+            <div class="inline-control">
+              <input id="frequencyInput" type="number" min="1" step="1" value="565" />
+              <span>Hz</span>
+            </div>
+          </label>
+
+          <label>
+            Placa
+            <select id="plateSelect">
+              <option value="square">Quadrada</option>
+              <option value="circle">Redonda</option>
+            </select>
+          </label>
+
+          <label>
+            Modelo
+            <select id="modelSelect">
+              <option value="calibrated">Calibrado</option>
+              <option value="wave">Equacao de onda</option>
+            </select>
+          </label>
+
+          <label>
+            Variante
+            <input id="variantInput" type="range" min="0" max="15" value="0" />
+          </label>
+
+          <div class="button-row">
+            <button id="generateButton" type="button">Gerar</button>
+            <button id="downloadButton" type="button" aria-label="Baixar SVG">SVG</button>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="section-title">Musica</div>
+          <label class="file-picker">
+            <input id="audioInput" type="file" accept="audio/mpeg,audio/wav,audio/mp3,audio/x-wav" />
+            <span>Escolher audio</span>
+          </label>
+
+          <div class="grid-two">
+            <label>
+              Top
+              <input id="topInput" type="number" min="1" max="80" value="20" />
+            </label>
+            <label>
+              Min Hz
+              <input id="minFreqInput" type="number" min="1" value="40" />
+            </label>
+          </div>
+
+          <label>
+            Max Hz
+            <input id="maxFreqInput" type="number" min="100" value="3000" />
+          </label>
+
+          <div class="grid-two">
+            <label>
+              Inicio
+              <div class="inline-control">
+                <input id="startTimeInput" type="text" inputmode="numeric" value="00:00" placeholder="00:00" />
+                <span>MM:SS</span>
+              </div>
+            </label>
+            <label>
+              Fim
+              <div class="inline-control">
+                <input id="endTimeInput" type="text" inputmode="numeric" placeholder="final" />
+                <span>MM:SS</span>
+              </div>
+            </label>
+          </div>
+
+          <button id="analyzeButton" type="button">Analisar</button>
+          <div id="audioStatus" class="status">Nenhum arquivo selecionado</div>
+        </section>
+
+        <section class="panel compact">
+          <div class="section-title">Modo</div>
+          <dl class="mode-data">
+            <div>
+              <dt>S</dt>
+              <dd id="sumValue">26</dd>
+            </div>
+            <div>
+              <dt>Modos</dt>
+              <dd id="modesValue">(1, 5) (5, 1)</dd>
+            </div>
+            <div>
+              <dt>Sinais</dt>
+              <dd id="signsValue">[+, +]</dd>
+            </div>
+          </dl>
+        </section>
+      </aside>
+
+      <section class="workspace">
+        <div class="canvas-bar">
+          <div>
+            <strong id="currentFrequency">565 Hz</strong>
+            <span id="currentNote">C#5</span>
+          </div>
+          <span id="modelBadge">Calibrado</span>
+        </div>
+        <canvas id="patternCanvas" width="920" height="920"></canvas>
+      </section>
+
+      <aside class="analysis">
+        <div class="section-title">Frequencias Dominantes</div>
+        <canvas id="spectrumCanvas" width="520" height="180"></canvas>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Hz</th>
+                <th>Nota</th>
+                <th>Energia</th>
+                <th>Pico</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="frequencyTable"></tbody>
+          </table>
+        </div>
+      </aside>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>

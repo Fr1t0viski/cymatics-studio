@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Documentacao | Cymatics Studio</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="docs-page">
+      <nav class="docs-nav">
+        <a href="index.html">Voltar ao studio</a>
+        <a href="https://ddonle.com/docs/Chladni_Plate.pdf" target="_blank" rel="noreferrer">Artigo original</a>
+      </nav>
+
+      <header class="docs-hero">
+        <p class="eyebrow">Como funciona</p>
+        <h1>Cimatica, frequencias e padroes de Chladni</h1>
+        <p>
+          Este projeto transforma frequencias sonoras em linhas nodais aproximadas. A base matematica
+          vem do artigo <a href="https://ddonle.com/docs/Chladni_Plate.pdf" target="_blank" rel="noreferrer">Chladni Patterns on Square and Circular Plates</a>,
+          de Don D. Le e Andrew Cardona.
+        </p>
+      </header>
+
+      <section class="docs-section">
+        <h2>1. O que a imagem mostra</h2>
+        <p>
+          Em uma placa vibrando, algumas regioes quase nao se movem. Essas regioes formam linhas
+          nodais. Em experimentos fisicos, areia ou particulas se acumulam nessas linhas. No app,
+          desenhamos o contorno onde o deslocamento aproximado da placa e igual a zero.
+        </p>
+      </section>
+
+      <section class="docs-section">
+        <h2>2. Placa quadrada</h2>
+        <p>
+          Para a placa quadrada, o artigo usa uma aproximacao pela equacao de onda em coordenadas
+          cartesianas. A frequencia angular de um modo depende de dois indices inteiros:
+        </p>
+        <pre><code>omega = (pi / L) * c * sqrt(n^2 + m^2)</code></pre>
+        <p>
+          Por isso, cada frequencia corresponde a um valor proximo de uma soma de quadrados
+          <code>S = n^2 + m^2</code>. O padrao e gerado somando funcoes de base:
+        </p>
+        <pre><code>X_n(x) * Y_m(y)</code></pre>
+        <p>
+          O desenho final e o contorno <code>u(x, y) = 0</code>. Quando existem varios pares
+          <code>(n, m)</code> com a mesma soma, o app permite trocar a variante dos sinais.
+        </p>
+      </section>
+
+      <section class="docs-section">
+        <h2>3. Calibracao experimental</h2>
+        <p>
+          Na secao 4.2.3 do artigo, os autores compararam os padroes fisicos da placa quadrada
+          com padroes teoricos gerados em Python. Essa comparacao associa algumas frequencias reais
+          aos modos do catalogo teorico.
+        </p>
+        <div class="docs-table">
+          <table>
+            <thead>
+              <tr>
+                <th>Frequencia</th>
+                <th>Padrao</th>
+                <th>S</th>
+                <th>Modos</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>245 Hz</td><td>#21</td><td>20</td><td>(2,4), (4,2)</td></tr>
+              <tr><td>453 Hz</td><td>#17</td><td>16</td><td>(0,4), (4,0)</td></tr>
+              <tr><td>565 Hz</td><td>#33</td><td>26</td><td>(1,5), (5,1)</td></tr>
+              <tr><td>934 Hz</td><td>#62</td><td>58</td><td>(3,7), (7,3)</td></tr>
+              <tr><td>2160 Hz</td><td>#52</td><td>50</td><td>(1,7), (5,5), (7,1)</td></tr>
+              <tr><td>3163 Hz</td><td>#233</td><td>200</td><td>(2,14), (10,10), (14,2)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          Quando o modelo "Calibrado" esta ativo, a interface escolhe a frequencia experimental
+          mais proxima dessa tabela e desenha o padrao correspondente.
+        </p>
+      </section>
+
+      <section class="docs-section">
+        <h2>4. Placa redonda</h2>
+        <p>
+          Para a placa circular, o artigo descreve solucoes envolvendo funcoes de Bessel. A forma
+          radial depende dos zeros da derivada de <code>J_n</code>, e a parte angular depende de
+          <code>cos(n theta)</code> ou <code>sin(n theta)</code>.
+        </p>
+        <pre><code>u(r, theta) = J_n(z_nm * r) * cos(n * theta)</code></pre>
+        <p>
+          O app usa essa ideia para desenhar contornos circulares e usa a lei de Chladni como uma
+          aproximacao para escolher o modo:
+        </p>
+        <pre><code>f ~= C * (n + 2m)^2</code></pre>
+      </section>
+
+      <section class="docs-section">
+        <h2>5. Analise de musica</h2>
+        <p>
+          O upload de audio roda no navegador. Primeiro o audio e convertido para mono. Depois o
+          app seleciona o trecho escolhido por inicio e fim, em formato <code>MM:SS</code>,
+          aplica janelas FFT sucessivas e calcula
+          a energia media por bin de frequencia.
+        </p>
+        <pre><code>energia_media(f) = media_t |STFT(f, t)|</code></pre>
+        <p>
+          As frequencias dominantes sao picos locais do espectro medio. Para cada frequencia, a
+          tabela mostra a nota musical aproximada e o momento do trecho em que aquela frequencia
+          teve maior intensidade.
+        </p>
+      </section>
+
+      <section class="docs-section">
+        <h2>6. Limites do modelo</h2>
+        <p>
+          O proprio artigo observa que a equacao de onda simples e uma aproximacao. Uma placa metalica
+          real e melhor descrita por uma equacao biharmonica de placa, que considera rigidez,
+          espessura, densidade e amortecimento. Por isso, os resultados aqui devem ser vistos como
+          uma ferramenta visual e exploratoria, nao como simulacao fisica completa.
+        </p>
+      </section>
+    </main>
+  </body>
+</html>
